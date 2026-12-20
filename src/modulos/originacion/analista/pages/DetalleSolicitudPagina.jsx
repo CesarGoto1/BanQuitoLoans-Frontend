@@ -168,6 +168,13 @@ export default function DetalleSolicitudPagina({ idSolicitud, onVolver }) {
           </div>
 
           <div className="bq-tarjeta">
+            <span className="bq-etiqueta-seccion">Buró de Crédito</span>
+            <h3 className="bq-monto">
+              {detalle.scoreBuro != null ? `Score ${detalle.scoreBuro}` : 'Sin score disponible'}
+            </h3>
+          </div>
+
+          <div className="bq-tarjeta">
             <span className="bq-etiqueta-seccion">Análisis referencial de capacidad de pago</span>
 
             {detalle.capacidadPagoValida ? (
