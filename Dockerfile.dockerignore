@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/dist-lib
+**/target
+**/.env
+**/.env.*
+!frontend-banquito/.env.example
