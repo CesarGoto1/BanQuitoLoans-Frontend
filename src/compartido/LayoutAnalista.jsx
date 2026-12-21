@@ -39,6 +39,7 @@ const GRUPOS = [
     ],
   },
   { titulo: 'Parametrización', opciones: [{ ruta: '/analista/parametros', etiqueta: 'Parámetros' }] },
+  { titulo: 'Asistente virtual', opciones: [{ ruta: '/analista/asistente/documentos', etiqueta: 'Documentos' }] },
 ];
 
 function Grupo({ grupo }) {
