@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { approveLoanApplication, rejectLoanApplication, obtenerDetalleSolicitud } from '../services/prestamosApi.js';
+import { approveLoanApplication, rejectLoanApplication, obtenerDetalleSolicitud, reevaluarSolicitud } from '../services/prestamosApi.js';
 
 export default function PanelDecisionPrestamo({ application, onResolved }) {
   const [annualEffectiveRate, setAnnualEffectiveRate] = useState('');
@@ -10,7 +10,8 @@ export default function PanelDecisionPrestamo({ application, onResolved }) {
   const [success, setSuccess] = useState('');
   const [requiresRefresh, setRequiresRefresh] = useState(false);
   const sending = useRef(false);
-  const resolved = application.estadoSolicitud !== 'REGISTRADA';
+  const pending = application.estadoSolicitud === 'PENDIENTE';
+  const resolved = application.estadoSolicitud !== 'REGISTRADA' && !pending;
   const disabled = busy || resolved || requiresRefresh;
   const money = (value) => new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(value);
 
@@ -23,6 +24,26 @@ export default function PanelDecisionPrestamo({ application, onResolved }) {
     } catch (failure) {
       setError(failure.message);
     } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reevaluate() {
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    setError('');
+    setSuccess('');
+    try {
+      const result = await reevaluarSolicitud(application.idSolicitud);
+      onResolved(await obtenerDetalleSolicitud(application.idSolicitud));
+      setSuccess(result.estadoSolicitud === 'PENDIENTE'
+        ? 'El Buró sigue sin responder. La solicitud continúa pendiente.'
+        : 'Se volvió a consultar el Buró y la solicitud fue evaluada.');
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      sending.current = false;
       setBusy(false);
     }
   }
@@ -72,12 +93,22 @@ export default function PanelDecisionPrestamo({ application, onResolved }) {
       {error && <div className="bq-alerta bq-alerta-peligro" role="alert"><strong>No se pudo completar la resolución</strong><p>{error}</p></div>}
       {success && <div className="bq-alerta bq-alerta-exito" role="status">{success}</div>}
       {requiresRefresh && <button className="bq-btn bq-btn-secundario" type="button" disabled={busy} onClick={refresh}>Actualizar estado</button>}
-      {resolved ? (
+      {pending ? (
+        <div className="bq-datos">
+          <div className="bq-alerta bq-alerta-aviso" role="status">
+            <strong>Pendiente de la consulta al Buró</strong>
+            <p>El Buró no respondió a tiempo o no estaba disponible. La solicitud no se puede aprobar ni rechazar hasta volver a consultarlo.</p>
+          </div>
+          <button className="bq-btn bq-btn-primario" type="button" disabled={busy} onClick={reevaluate}>
+            {busy ? 'Consultando…' : 'Volver a consultar el Buró'}
+          </button>
+        </div>
+      ) : resolved ? (
         <div className="bq-datos">
           <p>La solicitud ya fue resuelta y no admite nuevas decisiones.</p>
           <div className="bq-dato"><span>Fecha de resolución</span><strong>{application.fechaResolucion}</strong></div>
           <div className="bq-dato"><span>Analista</span><strong>{application.idAnalista}</strong></div>
-          {application.estadoSolicitud === 'APROBADA' ? <>
+          {['APROBADA', 'DESEMBOLSADA'].includes(application.estadoSolicitud) ? <>
             <div className="bq-dato"><span>Tasa efectiva anual</span><strong>{new Intl.NumberFormat('es-EC', { style: 'percent', maximumFractionDigits: 2 }).format(application.teaAsignada)}</strong></div>
             <div className="bq-dato"><span>Cuota definitiva de evaluación</span><strong>{money(application.cuotaEvaluacionDefinitiva)}</strong></div>
           </> : <div className="bq-dato"><span>Motivo del rechazo</span><strong>{application.motivoRechazo}</strong></div>}

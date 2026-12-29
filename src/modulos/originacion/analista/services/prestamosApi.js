@@ -58,11 +58,16 @@ export function rejectLoanApplication(applicationId, rejectionReason) {
   });
 }
 
+export function reevaluarSolicitud(applicationId) {
+  return request(`/${encodeURIComponent(applicationId)}/reevaluacion`, { method: 'POST' });
+}
+
 export const prestamosApi = {
   obtenerBandejaSolicitudes,
   obtenerDetalleSolicitud,
   approveLoanApplication,
   rejectLoanApplication,
+  reevaluarSolicitud,
 };
 
 export default prestamosApi;

@@ -200,7 +200,12 @@ function ApplicationResult({ result, onNew }) {
 
   return (
     <div className="bq-tarjeta">
-      {registered ? (
+      {result.estadoSolicitud === 'PENDIENTE' ? (
+        <div className="bq-alerta bq-alerta-aviso" role="status">
+          <strong>Solicitud {result.idSolicitud} pendiente</strong>
+          <span>No pudimos consultar el Buró de Crédito en este momento. Un analista volverá a consultarlo y te informaremos el resultado.</span>
+        </div>
+      ) : registered ? (
         <div className="bq-alerta bq-alerta-exito" role="status">
           <strong>Solicitud {result.idSolicitud} registrada</strong>
           <span>Cumple la evaluación de capacidad de pago. Un analista la revisará y te asignará la tasa definitiva.</span>
