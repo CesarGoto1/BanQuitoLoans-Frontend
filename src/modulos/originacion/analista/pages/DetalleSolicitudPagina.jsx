@@ -12,7 +12,7 @@ const DESTINOS = {
   OTRO: 'Otro',
 };
 
-const ESTADOS = { REGISTRADA: 'Registrada', APROBADA: 'Aprobada', RECHAZADA: 'Rechazada' };
+const ESTADOS = { REGISTRADA: 'Registrada', PENDIENTE: 'Pendiente (Buró)', APROBADA: 'Aprobada', RECHAZADA: 'Rechazada', DESEMBOLSADA: 'Desembolsada' };
 
 function formatearFechaHora(valor) {
   if (!valor) return '';
@@ -64,9 +64,12 @@ export default function DetalleSolicitudPagina({ idSolicitud, onVolver }) {
   const obtenerClaseEstado = (estado) => {
     switch (estado) {
       case 'APROBADA':
+      case 'DESEMBOLSADA':
         return 'bq-estado bq-estado-exito';
       case 'RECHAZADA':
         return 'bq-estado bq-estado-peligro';
+      case 'PENDIENTE':
+        return 'bq-estado bq-estado-aviso';
       case 'REGISTRADA':
       default:
         return 'bq-estado bq-estado-info';

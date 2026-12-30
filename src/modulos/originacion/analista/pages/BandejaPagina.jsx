@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { obtenerBandejaSolicitudes } from '../services/prestamosApi.js';
 
 const SISTEMAS = { FRANCES: 'Francés', ALEMAN: 'Alemán' };
-const ESTADOS = { REGISTRADA: 'Registrada', APROBADA: 'Aprobada', RECHAZADA: 'Rechazada', DESEMBOLSADA: 'Desembolsada', ANULADA: 'Anulada' };
+const ESTADOS = { REGISTRADA: 'Registrada', PENDIENTE: 'Pendiente (Buró)', APROBADA: 'Aprobada', RECHAZADA: 'Rechazada', DESEMBOLSADA: 'Desembolsada', ANULADA: 'Anulada' };
 
 export default function BandejaPagina({ onSeleccionarSolicitud }) {
   const [solicitudes, setSolicitudes] = useState([]);
@@ -10,12 +10,13 @@ export default function BandejaPagina({ onSeleccionarSolicitud }) {
   const [infoPagina, setInfoPagina] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [estado, setEstado] = useState('REGISTRADA');
 
   const cargarBandeja = async () => {
     setCargando(true);
     setError(null);
     try {
-      const datos = await obtenerBandejaSolicitudes('REGISTRADA', pagina);
+      const datos = await obtenerBandejaSolicitudes(estado, pagina);
       setSolicitudes(datos.content ?? []);
       setInfoPagina(datos.page ?? null);
     } catch (err) {
@@ -27,7 +28,7 @@ export default function BandejaPagina({ onSeleccionarSolicitud }) {
 
   useEffect(() => {
     cargarBandeja();
-  }, [pagina]);
+  }, [pagina, estado]);
 
   const formatearDinero = (monto) => {
     if (monto === null || monto === undefined) return '$ 0,00';
@@ -50,6 +51,16 @@ export default function BandejaPagina({ onSeleccionarSolicitud }) {
           </p>
         </div>
         <div className="bq-acciones">
+          <select
+            className="bq-input"
+            aria-label="Estado de las solicitudes"
+            value={estado}
+            onChange={(evento) => { setPagina(0); setEstado(evento.target.value); }}
+            disabled={cargando}
+          >
+            <option value="REGISTRADA">Registradas</option>
+            <option value="PENDIENTE">Pendientes del Buró</option>
+          </select>
           <button
             type="button"
             className="bq-btn bq-btn-secundario bq-btn-sm"
@@ -76,7 +87,7 @@ export default function BandejaPagina({ onSeleccionarSolicitud }) {
         <div className="bq-tarjeta">
           <div className="bq-alerta bq-alerta-info">
             <strong>Bandeja al día</strong>
-            <p>No existen solicitudes pendientes de evaluación en estado Registrada.</p>
+            <p>No existen solicitudes en estado {ESTADOS[estado]}.</p>
           </div>
         </div>
       ) : (
@@ -109,7 +120,7 @@ export default function BandejaPagina({ onSeleccionarSolicitud }) {
                   <td>{SISTEMAS[sol.sistemaAmortizacion] ?? sol.sistemaAmortizacion}</td>
                   <td className="bq-num">{formatearDinero(sol.cuotaEvaluacionReferencial)}</td>
                   <td>
-                    <span className="bq-estado bq-estado-info">
+                    <span className={`bq-estado ${sol.estadoSolicitud === 'PENDIENTE' ? 'bq-estado-aviso' : 'bq-estado-info'}`}>
                       {ESTADOS[sol.estadoSolicitud] ?? sol.estadoSolicitud}
                     </span>
                   </td>
