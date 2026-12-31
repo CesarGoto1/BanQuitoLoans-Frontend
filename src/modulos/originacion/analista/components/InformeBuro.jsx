@@ -39,7 +39,7 @@ export default function InformeBuro({ solicitud }) {
   return (
     <section className="bq-tarjeta" aria-labelledby="titulo-informe-buro" aria-busy={cargando}>
       <h2 id="titulo-informe-buro">Informe de Buró de Crédito</h2>
-      {informe ? <Contenido informe={informe} />
+      {informe ? <ContenidoInforme informe={informe} />
         : cargando ? <p className="bq-texto-2">Cargando informe…</p>
           : (
             <>
@@ -51,13 +51,13 @@ export default function InformeBuro({ solicitud }) {
   );
 }
 
-function Contenido({ informe }) {
+export function ContenidoInforme({ informe }) {
   const { score, scoreMinimo, resumen, obligaciones } = informe;
   if (informe.estado !== 'EXITOSA') {
     return (
       <div className="bq-alerta bq-alerta-aviso" role="status">
         <strong>El Buró no respondió</strong>
-        <p>Último intento: {fechaHora(informe.fechaConsulta)}. Autorización {informe.numeroAutorizacion ?? '—'}.</p>
+        <p>Último intento: {fechaHora(informe.fechaConsulta)} · Autorización {informe.numeroAutorizacion ?? '—'}</p>
       </div>
     );
   }
