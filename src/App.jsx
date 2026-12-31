@@ -10,9 +10,11 @@ import SimulacionPage from './modulos/originacion/cliente/pages/SimulacionPage.j
 import SolicitudPage from './modulos/originacion/cliente/pages/SolicitudPage.jsx';
 import MisSolicitudesPage from './modulos/originacion/cliente/pages/MisSolicitudesPage.jsx';
 import SolicitudesPagina from './modulos/originacion/analista/pages/SolicitudesPagina.jsx';
+import ConsultaBuroPagina from './modulos/originacion/analista/pages/ConsultaBuroPagina.jsx';
 import MisCuentasPagina from './modulos/pasivos/MisCuentasPagina.jsx';
 import DesembolsoPagina from './modulos/cartera/DesembolsoPagina.jsx';
 import OperacionesPagina from './modulos/cartera/OperacionesPagina.jsx';
+import ReporteBuroPagina from './modulos/cartera/ReporteBuroPagina.jsx';
 import MisCreditosPagina from './modulos/cartera/MisCreditosPagina.jsx';
 import CierreDiaPagina from './modulos/contabilidad/CierreDiaPagina.jsx';
 import ProvisionesContablesPagina from './modulos/contabilidad/ProvisionesPagina.jsx';
@@ -98,8 +100,10 @@ export default function App() {
         <Route index element={<Navigate to="usuarios" replace />} />
         <Route path="usuarios" element={<UsuariosPagina />} />
         <Route path="solicitudes" element={<SolicitudesPagina />} />
+        <Route path="consulta-buro" element={<ConsultaBuroPagina />} />
         <Route path="cartera/desembolso" element={<DesembolsoPagina />} />
         <Route path="cartera/operaciones" element={<OperacionesPagina />} />
+        <Route path="cartera/reporte-buro" element={<ReporteBuroPagina />} />
         <Route path="salud" element={<SaludCrediticiaPagina />} />
         <Route path="contabilidad/cierre" element={<CierreDiaPagina />} />
         <Route path="contabilidad/provisiones" element={<ProvisionesContablesPagina />} />
