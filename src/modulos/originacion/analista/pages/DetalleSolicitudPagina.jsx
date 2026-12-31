@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { obtenerDetalleSolicitud } from '../services/prestamosApi.js';
+import InformeBuro from '../components/InformeBuro.jsx';
 import PanelDecisionPrestamo from '../components/PanelDecisionPrestamo.jsx';
 
 const SISTEMAS = { FRANCES: 'Francés', ALEMAN: 'Alemán' };
@@ -170,12 +171,7 @@ export default function DetalleSolicitudPagina({ idSolicitud, onVolver }) {
             </div>
           </div>
 
-          <div className="bq-tarjeta">
-            <span className="bq-etiqueta-seccion">Buró de Crédito</span>
-            <h3 className="bq-monto">
-              {detalle.scoreBuro != null ? `Score ${detalle.scoreBuro}` : 'Sin score disponible'}
-            </h3>
-          </div>
+          <InformeBuro solicitud={detalle} />
 
           <div className="bq-tarjeta">
             <span className="bq-etiqueta-seccion">Análisis referencial de capacidad de pago</span>
