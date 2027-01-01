@@ -65,13 +65,13 @@ export function textoResultado(texto) {
     .replace(/(\d{4})-(\d{2})-(\d{2})/g, '$3/$2/$1');
 }
 
-export function useOperaciones() {
+export function useOperaciones(actualizacion) {
   const [mapa, setMapa] = useState({});
   useEffect(() => {
     llamarApi('/analista/operaciones?size=1000')
       .then((d) => setMapa(Object.fromEntries((d.content ?? []).filter((o) => o.idOperacion != null).map((o) => [o.idOperacion, o]))))
       .catch(() => setMapa({}));
-  }, []);
+  }, [actualizacion]);
   return mapa;
 }
 

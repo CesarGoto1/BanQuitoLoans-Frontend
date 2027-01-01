@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { leerSesion } from '../../../../compartido/sesion.js';
 import { approveLoanApplication, rejectLoanApplication, obtenerDetalleSolicitud, reevaluarSolicitud } from '../services/prestamosApi.js';
 
 export default function PanelDecisionPrestamo({ application, onResolved }) {
@@ -67,7 +68,7 @@ export default function PanelDecisionPrestamo({ application, onResolved }) {
       const result = decision === 'approve'
         ? await approveLoanApplication(application.idSolicitud, Number((Number(String(annualEffectiveRate).replace(',', '.')) / 100).toFixed(4)))
         : await rejectLoanApplication(application.idSolicitud, rejectionReason.trim());
-      onResolved(result);
+      onResolved({ ...result, nombreAnalista: leerSesion()?.nombre });
       setSuccess(decision === 'approve' ? 'Solicitud aprobada correctamente.' : 'Solicitud rechazada correctamente.');
     } catch (failure) {
       setError(failure.message);
@@ -107,7 +108,7 @@ export default function PanelDecisionPrestamo({ application, onResolved }) {
         <div className="bq-datos">
           <p>La solicitud ya fue resuelta y no admite nuevas decisiones.</p>
           <div className="bq-dato"><span>Fecha de resolución</span><strong>{application.fechaResolucion}</strong></div>
-          <div className="bq-dato"><span>Analista</span><strong>{application.idAnalista}</strong></div>
+          {application.nombreAnalista && <div className="bq-dato"><span>Analista</span><strong>{application.nombreAnalista}</strong></div>}
           {['APROBADA', 'DESEMBOLSADA'].includes(application.estadoSolicitud) ? <>
             <div className="bq-dato"><span>Tasa efectiva anual</span><strong>{new Intl.NumberFormat('es-EC', { style: 'percent', maximumFractionDigits: 2 }).format(application.teaAsignada)}</strong></div>
             <div className="bq-dato"><span>Cuota definitiva de evaluación</span><strong>{money(application.cuotaEvaluacionDefinitiva)}</strong></div>

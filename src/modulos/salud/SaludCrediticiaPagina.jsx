@@ -9,7 +9,7 @@ export default function SaludCrediticiaPagina() {
   const [abierto, setAbierto] = useState(null);
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
-  const operaciones = useOperaciones();
+  const operaciones = useOperaciones(soluciones.refinanciamientos.length);
 
   const cargar = useCallback(async () => {
     try {
@@ -102,15 +102,17 @@ export default function SaludCrediticiaPagina() {
           etiqueta="Refinanciamientos"
           vacio="Sin refinanciamientos."
           columnas={['Operación original', 'Operación nueva', 'Deuda en mora', 'Pago inicial', 'Plazo', 'Estado']}
-          filas={soluciones.refinanciamientos.map((r) => [r.numeroOperacionOriginal, r.numeroOperacionNueva,
-            formatoDinero(r.deudaMora), formatoDinero(r.pagoInicial), `${r.plazoMeses} meses`, <Estado key="e" valor={r.estado} />])}
+          filas={soluciones.refinanciamientos.map((r) => [
+            <Operacion key="o" id={r.idOperacionOriginal} mapa={operaciones} />, <Operacion key="n" id={r.idOperacionNueva} mapa={operaciones} />,
+            formatoDinero(r.deudaMora), formatoDinero(r.pagoInicial),
+            operaciones[r.idOperacionNueva] ? `${operaciones[r.idOperacionNueva].plazoMeses} meses` : '—', <Estado key="e" valor={r.estado} />])}
         />
         <Tabla
           etiqueta="Reestructuraciones"
           vacio="Sin reestructuraciones."
           columnas={['Operación', 'Plazo anterior', 'Plazo nuevo', 'Gracia', 'Motivo', 'Estado']}
-          filas={soluciones.reestructuraciones.map((r) => [r.numeroOperacion, `${r.plazoAnterior} meses`, `${r.plazoNuevo} meses`,
-            `${r.graciaParcialMeses} meses`, r.motivo, <Estado key="e" valor={r.estado} />])}
+          filas={soluciones.reestructuraciones.map((r) => [<Operacion key="o" id={r.idOperacion} mapa={operaciones} />, `${r.plazoAnterior} meses`, `${r.plazoNuevo} meses`,
+            `${r.graciaParcialMeses} meses`, <span key="m" style={{ whiteSpace: 'normal' }}>{r.motivo}</span>, <Estado key="e" valor={r.estado} />])}
         />
       </section>
     </div>
