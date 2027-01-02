@@ -4,7 +4,13 @@ import Cabecera from './Cabecera.jsx';
 
 const GRUPOS = [
   { titulo: 'Identidad y Acceso', opciones: [{ ruta: '/analista/usuarios', etiqueta: 'Usuarios' }] },
-  { titulo: 'Originación', opciones: [{ ruta: '/analista/solicitudes', etiqueta: 'Solicitudes de crédito' }] },
+  {
+    titulo: 'Originación',
+    opciones: [
+      { ruta: '/analista/solicitudes', etiqueta: 'Solicitudes de crédito' },
+      { ruta: '/analista/consulta-buro', etiqueta: 'Consulta de Buró' },
+    ],
+  },
   {
     titulo: 'Gestión de Cartera',
     opciones: [
@@ -29,6 +35,7 @@ const GRUPOS = [
       { ruta: '/analista/reportes/salud', etiqueta: 'Salud de cartera' },
       { ruta: '/analista/reportes/roll-rate', etiqueta: 'Roll-Rate' },
       { ruta: '/analista/reportes/efectividad-cobro', etiqueta: 'Efectividad del cobro' },
+      { ruta: '/analista/cartera/reporte-buro', etiqueta: 'Superintendencia de Bancos' },
     ],
   },
   {

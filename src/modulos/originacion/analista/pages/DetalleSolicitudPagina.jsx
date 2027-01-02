@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { obtenerDetalleSolicitud } from '../services/prestamosApi.js';
+import InformeBuro from '../components/InformeBuro.jsx';
 import PanelDecisionPrestamo from '../components/PanelDecisionPrestamo.jsx';
 
 const SISTEMAS = { FRANCES: 'Francés', ALEMAN: 'Alemán' };
@@ -12,7 +13,7 @@ const DESTINOS = {
   OTRO: 'Otro',
 };
 
-const ESTADOS = { REGISTRADA: 'Registrada', APROBADA: 'Aprobada', RECHAZADA: 'Rechazada' };
+const ESTADOS = { REGISTRADA: 'Registrada', PENDIENTE: 'Pendiente (Buró)', APROBADA: 'Aprobada', RECHAZADA: 'Rechazada', DESEMBOLSADA: 'Desembolsada' };
 
 function formatearFechaHora(valor) {
   if (!valor) return '';
@@ -64,9 +65,12 @@ export default function DetalleSolicitudPagina({ idSolicitud, onVolver }) {
   const obtenerClaseEstado = (estado) => {
     switch (estado) {
       case 'APROBADA':
+      case 'DESEMBOLSADA':
         return 'bq-estado bq-estado-exito';
       case 'RECHAZADA':
         return 'bq-estado bq-estado-peligro';
+      case 'PENDIENTE':
+        return 'bq-estado bq-estado-aviso';
       case 'REGISTRADA':
       default:
         return 'bq-estado bq-estado-info';
@@ -167,12 +171,7 @@ export default function DetalleSolicitudPagina({ idSolicitud, onVolver }) {
             </div>
           </div>
 
-          <div className="bq-tarjeta">
-            <span className="bq-etiqueta-seccion">Buró de Crédito</span>
-            <h3 className="bq-monto">
-              {detalle.scoreBuro != null ? `Score ${detalle.scoreBuro}` : 'Sin score disponible'}
-            </h3>
-          </div>
+          <InformeBuro solicitud={detalle} />
 
           <div className="bq-tarjeta">
             <span className="bq-etiqueta-seccion">Análisis referencial de capacidad de pago</span>

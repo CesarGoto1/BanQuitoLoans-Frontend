@@ -5,8 +5,10 @@ const dollars = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'U
 
 const statuses = {
   REGISTRADA: { label: 'Registrada', className: 'bq-estado-info' },
+  PENDIENTE: { label: 'Pendiente', className: 'bq-estado-aviso' },
   APROBADA: { label: 'Aprobada', className: 'bq-estado-exito' },
   RECHAZADA: { label: 'Rechazada', className: 'bq-estado-peligro' },
+  DESEMBOLSADA: { label: 'Desembolsada', className: 'bq-estado-exito' },
 }
 
 const purposes = {

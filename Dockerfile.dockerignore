@@ -4,4 +4,4 @@
 **/target
 **/.env
 **/.env.*
-!frontend-banquito/.env.example
+!BanQuitoLoans-Frontend/.env.example
