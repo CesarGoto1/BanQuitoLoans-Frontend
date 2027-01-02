@@ -19,6 +19,7 @@ import ProvisionesContablesPagina from './modulos/contabilidad/ProvisionesPagina
 import SaludCrediticiaPagina from './modulos/salud/SaludCrediticiaPagina.jsx';
 import ParametrosPagina from './modulos/parametrizacion/ParametrosPagina.jsx';
 import DocumentosRagPagina from './modulos/asistente/DocumentosRagPagina.jsx';
+import ConsultasRagPagina from './modulos/asistente/ConsultasRagPagina.jsx';
 import DebitoPreventivoPagina from './modulos/recaudacion/pages/DebitoPreventivoPagina.jsx';
 import ArchivoRecaudacionPagina from './modulos/recaudacion/pages/ArchivoRecaudacionPagina.jsx';
 import {
@@ -105,6 +106,7 @@ export default function App() {
         <Route path="contabilidad/provisiones" element={<ProvisionesContablesPagina />} />
         <Route path="parametros" element={<ParametrosPagina />} />
         <Route path="asistente/documentos" element={<DocumentosRagPagina />} />
+        <Route path="asistente/consultas" element={<ConsultasRagPagina />} />
         <Route path="recaudacion/debito-preventivo" element={<DebitoPreventivoPagina />} />
         <Route path="recaudacion/archivo" element={<ArchivoRecaudacionPagina />} />
         <Route path="reportes/:tipo" element={<Reporte />} />
